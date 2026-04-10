@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <title>Happy Birthday Tohka!</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.31.0/build/stlite.css" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script src="https://cdn.jsdelivr.net/npm/@stlite/mountable@0.31.0/build/stlite.js"></script>
+    <script>
+      stlite.mount({
+        requirements: ["streamlit"], 
+        entrypoint: "app.py",
+        files: {
+          "app.py": `
+import streamlit as st
+import time
+
+st.set_page_config(page_title="Happy Birthday Tohka!", page_icon="🍞")
+
+st.markdown("""
+<style>
+    .stApp { background-color: #f3e5f5; } 
+    .main { border: 10px solid #8e24aa; border-radius: 20px; padding: 20px; }
+    h1 { color: #6a1b9a !important; text-align: center; }
+    .stButton>button { background-color: #9c27b0; color: white; border-radius: 10px; border: 2px solid #4a148c; width: 100%; }
+    .stButton>button:hover { background-color: #ba68c8; color: white; }
+</style>
+""", unsafe_allow_html=True)
+
+def play_voice():
+    voice_url = "https://files.catbox.moe/978at6.mp3" 
+    audio_html = f'<audio autoplay><source src="{voice_url}" type="audio/mp3"></audio>'
+    st.markdown(audio_html, unsafe_allow_html=True)
+
+st.title("Happy Birthday Yatogami Tohka! 🍆🎂💜🎂")
+st.image("https://wallpapercave.com/wp/wp5890279.jpg", caption="Yatogami Tohka from Date A Live Spirit Pledge.")
+
+st.subheader("✍️ Write your message:")
+user_wish = st.text_input("Enter your greeting here:", placeholder="Example: Wish Tohka remain your waifu forever...")
+
+if st.button('Click here to send to Tohka'):
+    play_voice()
+    st.balloons()
+    st.write(f"### Tohka: Thank for your wishes, Shidou! I love you! ")
+    if user_wish:
+        st.info(f"💌 Your Greeting: {user_wish}")
+
+st.sidebar.header("✨ Information")
+st.sidebar.write("📅 Today: **10/4**")
+st.sidebar.write("🍞 **Princess's day**.")
+st.sidebar.write("💜 Color: **Purple Spirit**")
+`
+        }
+      }, document.getElementById("root"));
+    </script>
+  </body>
+</html>
